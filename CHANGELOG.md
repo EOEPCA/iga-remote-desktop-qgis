@@ -4,15 +4,14 @@ All notable changes to this project are documented in this file.
 
 ## [Unreleased]
 
-Targets version 1.4.0 in `release.yaml`.
+## [1.4.0] - 2026-12-17
 
 ### Changed
 
 - **Breaking:** inherit `jovyan` as UID 1001 (GID 100 unchanged) from
-  `iga-remote-desktop`. Build on `iga-remote-desktop:latest-dev` during
-  development; pin the first `iga-remote-desktop` release with UID 1001
-  (planned 1.4.0) before releasing. Run the main and init containers as UID
-  1001; workspaces written as UID 1000 must be chowned to 1001.
+  `iga-remote-desktop`: build on `iga-remote-desktop:1.4.0`, its first release
+  with UID 1001. Run the main and init containers as UID 1001; workspaces
+  written as UID 1000 must be chowned to 1001.
 - Fail the build if the base image does not resolve UID 1001 to `jovyan` with
   GID 100.
 

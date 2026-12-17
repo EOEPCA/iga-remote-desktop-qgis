@@ -18,9 +18,8 @@
 #
 # No Mamba or Conda commands.
 # ============================================================
-#TODO pin exact iga-remote-desktop ver at release, e.g. 1.4.0
-# (first release with jovyan UID 1001)
-ARG BASE_IMAGE=ghcr.io/eoepca/iga-remote-desktop:latest-dev
+# iga-remote-desktop 1.4.0 is the first release with jovyan UID 1001.
+ARG BASE_IMAGE=ghcr.io/eoepca/iga-remote-desktop:1.4.0
 FROM ${BASE_IMAGE}
 
 USER root
