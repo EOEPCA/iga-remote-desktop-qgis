@@ -18,11 +18,24 @@
 #
 # No Mamba or Conda commands.
 # ============================================================
-#TODO pin exact iga-remote-desktop ver, e.g. 1.3.0
-ARG BASE_IMAGE=ghcr.io/eoepca/iga-remote-desktop:1.3.0
+# iga-remote-desktop 1.4.0 is the first release with jovyan UID 1001.
+ARG BASE_IMAGE=ghcr.io/eoepca/iga-remote-desktop:1.4.0
 FROM ${BASE_IMAGE}
 
 USER root
+
+# ------------------------------------------------------------
+# Runtime user check
+#
+# jovyan (UID 1001 / GID 100) comes from iga-remote-desktop.
+# Fail early on a base image that still runs jovyan as UID 1000.
+# ------------------------------------------------------------
+RUN set -eu; \
+    id "${NB_USER}"; \
+    test "${NB_UID}" = 1001; \
+    test "$(id -u "${NB_USER}")" = 1001; \
+    test "$(id -g "${NB_USER}")" = 100; \
+    test -z "$(getent passwd 1000)"
 
 ENV DEBIAN_FRONTEND=noninteractive \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
